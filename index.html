@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playbook SDR — Economiza 360</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.7;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: #111111;
+            border-right: 1px solid #222;
+            overflow-y: auto;
+            padding: 20px 0;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 10px 20px 20px;
+            border-bottom: 1px solid #222;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-header h2 {
+            color: #ff7a00;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .sidebar-header span {
+            color: #666;
+            font-size: 11px;
+        }
+
+        .sidebar nav a {
+            display: block;
+            padding: 10px 20px;
+            color: #999;
+            text-decoration: none;
+            font-size: 13px;
+            border-left: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .sidebar nav a:hover,
+        .sidebar nav a.active {
+            color: #ff7a00;
+            background: #1a1a1a;
+            border-left-color: #ff7a00;
+        }
+
+        .sidebar nav .nav-section {
+            padding: 12px 20px 4px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #444;
+            font-weight: 700;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            margin-left: 280px;
+            padding: 40px 60px 80px;
+            max-width: 1000px;
+        }
+
+        /* MOBILE MENU */
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1100;
+            background: #ff7a00;
+            color: #000;
+            border: none;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #2d1a00 0%, #0a0a0a 100%);
+            border: 1px solid #3d2a00;
+            border-radius: 16px;
+            padding: 50px 40px;
+            margin-bottom: 50px;
+            text-align: center;
+        }
+
+        .hero .badge {
+            display: inline-block;
+            background: #ff7a00;
+            color: #000;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            color: #888;
+            font-size: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* SECTIONS */
+        .section {
+            margin-bottom: 60px;
+            scroll-margin-top: 30px;
+        }
+
+        .section-number {
+            display: inline-block;
+            background: #ff7a00;
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            text-align: center;
+            line-height: 32px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .section h2 {
+            font-size: 26px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .section > .section-desc {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .section h3 {
+            font-size: 18px;
+            color: #ff7a00;
+            margin: 30px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .section h4 {
+            font-size: 15px;
+            color: #ccc;
+            margin: 20px 0 8px;
+        }
+
+        /* CARDS */
+        .card {
+            background: #141414;
+            border: 1px solid #222;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card-sm {
+            background: #141414;
+            border: 1px solid #222;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .card-sm .card-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .card-sm h4 {
+            color: #fff;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .card-sm p {
+            color: #777;
+            font-size: 12px;
+        }
+
+        /* TABLES */
+        .table-wrapper {
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 1px solid #222;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        thead th {
+            background: #1a1a1a;
+            color: #ff7a00;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tbody td {
+            padding: 12px 16px;
+            border-top: 1px solid #1a1a1a;
+            color: #ccc;
+        }
+
+        tbody tr:hover {
+            background: #1a1a1a;
+        }
+
+        /* TAGS */
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .tag-gold { background: #3d2e00; color: #ffd700; }
+        .tag-silver { background: #2a2a2a; color: #c0c0c0; }
+        .tag-bronze { background: #2d1a00; color: #cd7f32; }
+        .tag-red { background: #2d0a0a; color: #ff4444; }
+        .tag-green { background: #0a2d0a; color: #44cc44; }
+        .tag-yellow { background: #2d2a0a; color: #ffcc00; }
+        .tag-blue { background: #0a0a2d; color: #4488ff; }
+        .tag-hot { background: #2d0a00; color: #ff6644; }
+        .tag-warm { background: #2d2a0a; color: #ffcc00; }
+        .tag-cold { background: #0a1a2d; color: #4488ff; }
+        .tag-vip { background: #2d1a00; color: #ff7a00; }
+        .tag-orange { background: #2d1a00; color: #ff7a00; }
+
+        /* CALLOUTS */
+        .callout {
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            font-size: 13px;
+        }
+
+        .callout-orange {
+            background: #2d1a00;
+            border-left: 4px solid #ff7a00;
+            color: #ffaa55;
+        }
+
+        .callout-red {
+            background: #2d0a0a;
+            border-left: 4px solid #ff4444;
+            color: #ff8888;
+        }
+
+        .callout-yellow {
+            background: #2d2a0a;
+            border-left: 4px solid #ffcc00;
+            color: #ffdd66;
+        }
+
+        .callout-blue {
+            background: #0a0a2d;
+            border-left: 4px solid #4488ff;
+            color: #88aaff;
+        }
+
+        .callout-gray {
+            background: #1a1a1a;
+            border-left: 4px solid #666;
+            color: #aaa;
+        }
+
+        .callout strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* CHECKLIST */
+        .checklist {
+            background: #141414;
+            border: 1px solid #222;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #1a1a1a;
+            font-size: 13px;
+        }
+
+        .checklist-item:last-child {
+            border-bottom: none;
+        }
+
+        .checklist-item .check {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ff7a00;
+            border-radius: 4px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        /* SCRIPT BLOCKS */
+        .script-block {
+            background: #1a1200;
+            border: 1px solid #3d2a00;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            color: #ffaa55;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        /* ACCORDION */
+        .accordion {
+            margin-bottom: 8px;
+        }
+
+        .accordion-btn {
+            width: 100%;
+            background: #141414;
+            border: 1px solid #222;
+            border-radius: 10px;
+            padding: 16px 20px;
+            color: #ccc;
+            font-size: 14px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+        }
+
+        .accordion-btn:hover {
+            background: #1a1a1a;
+            border-color: #ff7a00;
+        }
+
+        .accordion-btn .arrow {
+            color: #ff7a00;
+            transition: transform 0.3s;
+        }
+
+        .accordion-btn.active .arrow {
+            transform: rotate(180deg);
+        }
+
+        .accordion-btn.active {
+            border-color: #ff7a00;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .accordion-content {
+            display: none;
+            background: #111;
+            border: 1px solid #222;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+            padding: 20px;
+        }
+
+        .accordion-content.show {
+            display: block;
+        }
+
+        /* FLOW DIAGRAM */
+        .flow {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin: 20px 0;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .flow-line {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 40px;
+            flex-shrink: 0;
+        }
+
+        .flow-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #ff7a00;
+            flex-shrink: 0;
+        }
+
+        .flow-connector {
+            width: 2px;
+            height: 40px;
+            background: #333;
+        }
+
+        .flow-content {
+            background: #141414;
+            border: 1px solid #222;
+            border-radius: 10px;
+            padding: 16px;
+            flex: 1;
+            margin-bottom: 8px;
+        }
+
+        .flow-content h4 {
+            color: #ff7a00;
+            margin: 0 0 4px;
+            font-size: 14px;
+        }
+
+        .flow-content p {
+            color: #999;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        /* PROGRESS BAR */
+        .progress-bar {
+            background: #1a1a1a;
+            border-radius: 8px;
+            height: 8px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #ff7a00, #ffaa44);
+        }
+
+        /* METRIC CARD */
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .metric-card {
+            background: #141414;
+            border: 1px solid #222;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .metric-card .metric-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ff7a00;
+        }
+
+        .metric-card .metric-label {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* FLAG CARDS */
+        .flag-card {
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+        }
+
+        .flag-green {
+            background: #0a2d0a;
+            border: 1px solid #1a5d1a;
+        }
+
+        .flag-yellow {
+            background: #2d2a0a;
+            border: 1px solid #5d5a1a;
+        }
+
+        .flag-red {
+            background: #2d0a0a;
+            border: 1px solid #5d1a1a;
+        }
+
+        .flag-card h4 {
+            margin-bottom: 12px;
+        }
+
+        .flag-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .flag-card ul li {
+            padding: 4px 0;
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        .flag-card ul li::before {
+            content: "•";
+            margin-right: 8px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 80px 20px 60px;
+            }
+
+            .hero {
+                padding: 30px 20px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .metric-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- MOBILE MENU BUTTON -->
+<button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h2>🟠 Playbook SDR</h2>
+        <span>Economiza 360 • v3.1</span>
+    </div>
+    <nav>
+        <div class="nav-section">Fundamentos</div>
+        <a href="#sobre" onclick="closeSidebar()">Sobre a Economiza 360</a>
+        <a href="#perfil-sdr" onclick="closeSidebar()">Perfil Ideal do SDR</a>
+        <a href="#tipos-sdr" onclick="closeSidebar()">Tipos de SDR</a>
+        <a href="#icp" onclick="closeSidebar()">ICP — Qualificação</a>
+
+        <div class="nav-section">Operação</div>
+        <a href="#rampagem" onclick="closeSidebar()">Rampagem (Onboarding)</a>
+        <a href="#rotina" onclick="closeSidebar()">Rotina Diária</a>
+        <a href="#followup" onclick="closeSidebar()">Cadência de Follow-Up</a>
+
+        <div class="nav-section">Métricas</div>
+        <a href="#dashboard" onclick="closeSidebar()">Dashboard de Métricas</a>
+        <a href="#flags" onclick="closeSidebar()">Flags de Performance</a>
+
+        <div class="nav-section">Regras e Remuneração</div>
+        <a href="#regras" onclick="closeSidebar()">Regras Operacionais</a>
+        <a href="#remuneracao" onclick="closeSidebar()">Remuneração</a>
+
+        <div class="nav-section">Scripts e Templates</div>
+        <a href="#scripts" onclick="closeSidebar()">Scripts Comerciais</a>
+        <a href="#objecoes" onclick="closeSidebar()">Guia de Objeções (22+)</a>
+        <a href="#whatsapp" onclick="closeSidebar()">Templates WhatsApp</a>
+
+        <div class="nav-section">Anexos</div>
+        <a href="#pdi" onclick="closeSidebar()">Modelo de PDI</a>
+        <a href="#principio" onclick="closeSidebar()">Princípio da Operação</a>
+    </nav>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <!-- HERO -->
+    <div class="hero">
+        <span class="badge">Documento Interno • Versão 3.1</span>
+        <h1>Playbook Comercial SDR</h1>
+        <p>Economiza 360 — Guia completo de operação, qualificação, métricas e scripts para o time de pré-vendas.</p>
+    </div>
+
+    <!-- SEÇÃO 1: SOBRE -->
+    <div class="section" id="sobre">
+        <span class="section-number">1</span>
+        <h2>Sobre a Economiza 360</h2>
+        <p class="section-desc">Entenda o que fazemos e como geramos valor para os clientes.</p>
+
+        <div class="card">
+            <p>A <strong style="color:#ff7a00">Economiza 360</strong> é uma empresa especializada em <strong>geração de economia, recuperação financeira e aumento de lucratividade</strong> para empresas, através da revisão estratégica de contratos e despesas operacionais.</p>
+        </div>
+
+        <div class="card-grid">
+            <div class="card-sm">
+                <div class="card-icon">🏥</div>
+                <h4>Plano de Saúde</h4>
+                <p>Revisão de contratos empresariais</p>
+            </div>
+            <div class="card-sm">
+                <div class="card-icon">⚡</div>
+                <h4>Energia Elétrica</h4>
+                <p>Redução de custos com energia</p>
+            </div>
+            <div class="card-sm">
+                <div class="card-icon">🏦</div>
+                <h4>Financiamentos</h4>
+                <p>Renegociação de crédito e taxas</p>
+            </div>
+            <div class="card-sm">
+                <div class="card-icon">🤝</div>
+                <h4>Fornecedores</h4>
+                <p>Otimização de contratos recorrentes</p>
+            </div>
+        </div>
+
+        <div class="callout callout-orange">
+            <strong>💡 Proposta de Valor</strong>
+            Reduzir custos operacionais e recuperar valores para empresas sem que elas precisem mudar sua operação — apenas otimizando o que já existe. Economia de 15% a 40%.
+        </div>
+    </div>
+
+    <!-- SEÇÃO 2: PERFIL IDEAL DO SDR -->
+    <div class="section" id="perfil-sdr">
+        <span class="section-number">2</span>
+        <h2>Perfil Ideal do SDR</h2>
+        <p class="section-desc">O que buscamos em cada profissional de pré-vendas.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Requisito</th>
+                        <th>Descrição</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Ambição</strong></td><td>Vontade genuína de crescer e bater metas</td></tr>
+                    <tr><td><strong>Experiência</strong></td><td>Não é pré-requisito — valorizamos atitude</td></tr>
+                    <tr><td><strong>Mentalidade</strong></td><td>"Querer fazer acontecer"</td></tr>
+                    <tr><td><strong>Perfil Comportamental</strong></td><td>Perfil SI (Estável + Influente)</td></tr>
+                    <tr><td><strong>Coração Ensinável</strong></td><td>Capacidade de receber feedbacks e aplicar rapidamente</td></tr>
+                    <tr><td><strong>Resiliência</strong></td><td>Lidar com rejeição e alto volume de atividades diárias</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout callout-gray">
+            <strong>📌 Resumo</strong>
+            Buscamos pessoas com fome de resultado, que aceitem ser moldadas pelo processo e que tenham inteligência emocional para a operação de pré-vendas.
+        </div>
+    </div>
+
+    <!-- SEÇÃO 3: TIPOS DE SDR -->
+    <div class="section" id="tipos-sdr">
+        <span class="section-number">3</span>
+        <h2>Tipos de SDR e Funções</h2>
+        <p class="section-desc">A operação de pré-vendas é dividida em 4 perfis para cobrir todo o funil.</p>
+
+        <div class="card-grid">
+            <div class="card-sm">
+                <div class="card-icon">📥</div>
+                <h4>SDR 1 — Passivo</h4>
+                <p>Inbound CRM. Recebe leads que entram no CRM e faz o primeiro contato.</p>
+            </div>
+            <div class="card-sm">
+                <div class="card-icon">📱</div>
+                <h4>SDR 2 — Social Selling</h4>
+                <p>Prospecção Inbound via Redes Sociais. Leads que interagiram online.</p>
+            </div>
+            <div class="card-sm">
+                <div class="card-icon">🎯</div>
+                <h4>SDR 3 — Hunter</h4>
+                <p>Prospecção Outbound. Cold call, cold message. Gera oportunidades do zero.</p>
+            </div>
+            <div class="card-sm">
+                <div class="card-icon">🌱</div>
+                <h4>SDR 4 — Sales Farmer</h4>
+                <p>Reciclagem de Base Fria. Leads que nunca agendaram ou realizaram reunião.</p>
+            </div>
+        </div>
+
+        <div class="callout callout-yellow">
+            <strong>⚠️ Regra de Troca</strong>
+            Lead sem resposta por 15 dias → troca obrigatória de SDR.
+        </div>
+    </div>
+
+    <!-- SEÇÃO 4: ICP -->
+    <div class="section" id="icp">
+        <span class="section-number">4</span>
+        <h2>ICP — Perfil de Cliente Ideal (Qualificação)</h2>
+        <p class="section-desc">Seção mais crítica do playbook. O SDR DEVE qualificar o lead com base nesses critérios antes de agendar.</p>
+
+        <h3>4.1 Critérios Mínimos de Qualificação</h3>
+        <p style="color:#999; font-size:13px; margin-bottom:16px;">O lead precisa atender a <strong style="color:#ff4444">TODOS</strong> os critérios abaixo para ser agendado.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Critério</th>
+                        <th>Parâmetro</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Colaboradores</td><td><strong>Mínimo 10</strong> colaboradores ativos</td></tr>
+                    <tr><td>2</td><td>Faturamento anual</td><td>Superior a <strong>R$ 1 milhão/ano</strong></td></tr>
+                    <tr><td>3</td><td>Decisor na reunião</td><td><strong>Empresário, sócio ou decisor financeiro</strong> disponível</td></tr>
+                    <tr><td>4</td><td>Status da empresa</td><td>Empresa em <strong>operação ativa</strong> com estrutura administrativa</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout callout-red">
+            <strong>🚫 REGRA ABSOLUTA</strong>
+            Se o lead NÃO atende aos 4 critérios mínimos, NÃO deve ser agendado. Registrar no CRM como "Fora do ICP" com o motivo.
+        </div>
+
+        <h3>4.2 Pilares de Economia — Critérios Específicos</h3>
+
+        <!-- PILAR 1 -->
+        <div class="card">
+            <h4 style="color:#ff7a00;">🏥 PILAR 1: Plano de Saúde Empresarial</h4>
+            <div class="table-wrapper" style="margin-top:12px;">
+                <table>
+                    <thead><tr><th>Critério</th><th>Parâmetro</th></tr></thead>
+                    <tbody>
+                        <tr><td>Plano de saúde</td><td>Deve possuir plano empresarial ativo</td></tr>
+                        <tr><td>Mensalidade mínima</td><td><strong>R$ 5.000/mês</strong></td></tr>
+                        <tr><td>Vigência do contrato</td><td>Pelo menos <strong>4 anos</strong></td></tr>
+                        <tr><td>Operadoras preferenciais</td><td>Bradesco Saúde, SulAmérica, Amil, Omint, Unimed ou similares</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="color:#888; font-size:12px; margin-top:10px;"><strong>Perguntas:</strong> "Sua empresa possui plano de saúde empresarial?" • "Qual a operadora e há quanto tempo têm o contrato?" • "Quanto pagam por mês?"</p>
+        </div>
+
+        <!-- PILAR 2 -->
+        <div class="card">
+            <h4 style="color:#ff7a00;">⚡ PILAR 2: Energia Elétrica</h4>
+            <div class="table-wrapper" style="margin-top:12px;">
+                <table>
+                    <thead><tr><th>Critério</th><th>Parâmetro</th></tr></thead>
+                    <tbody>
+                        <tr><td>Conta de energia</td><td>Gasto médio mínimo de <strong>R$ 3.000/mês</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="color:#888; font-size:12px; margin-top:10px;"><strong>Perguntas:</strong> "A empresa tem gasto significativo com energia?" • "Consegue me dar uma ideia de quanto pagam por mês?"</p>
+        </div>
+
+        <!-- PILAR 3 -->
+        <div class="card">
+            <h4 style="color:#ff7a00;">🏦 PILAR 3: Financiamentos</h4>
+            <div class="table-wrapper" style="margin-top:12px;">
+                <table>
+                    <thead><tr><th>Critério</th><th>Parâmetro</th></tr></thead>
+                    <tbody>
+                        <tr><td>Contratos de financiamento</td><td>Mínimo de <strong>3 contratos ativos</strong></td></tr>
+                        <tr><td>Tipos aceitos</td><td>Linhas bancárias, capital de giro, máquinas, veículos, crédito empresarial</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="color:#888; font-size:12px; margin-top:10px;"><strong>Perguntas:</strong> "Possuem financiamentos ativos? Capital de giro, veículos, máquinas?" • "Quantos contratos em aberto?"</p>
+        </div>
+
+        <!-- PILAR 4 -->
+        <div class="card">
+            <h4 style="color:#ff7a00;">🤝 PILAR 4: Fornecedores</h4>
+            <div class="table-wrapper" style="margin-top:12px;">
+                <table>
+                    <thead><tr><th>Critério</th><th>Parâmetro</th></tr></thead>
+                    <tbody>
+                        <tr><td>Fornecedores recorrentes</td><td>Mínimo de <strong>2 fornecedores</strong> relevantes para a operação</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="color:#888; font-size:12px; margin-top:10px;"><strong>Perguntas:</strong> "Trabalham com fornecedores fixos?" • "Quantos fornecedores principais a empresa tem?"</p>
+        </div>
+
+        <h3>4.3 Classificação de Prioridade do Lead</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Classificação</th>
+                        <th>Critério</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="tag tag-gold">🥇 GOLD</span></td>
+                        <td>Critérios mínimos + 4 pilares</td>
+                        <td>Agendar IMEDIATAMENTE. Follow 5. Head pode intervir</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-silver">🥈 SILVER</span></td>
+                        <td>Critérios mínimos + 2-3 pilares</td>
+                        <td>Agendar com prioridade. Follow-up rápido</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-bronze">🥉 BRONZE</span></td>
+                        <td>Critérios mínimos + 1 pilar</td>
+                        <td>Agendar normalmente. Investigar outros pilares</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag tag-red">❌ FORA DO ICP</span></td>
+                        <td>Não atende critérios mínimos</td>
+                        <td>NÃO agendar. Registrar no CRM com motivo</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>4.4 Checklist Rápido de Qualificação</h3>
+
+        <div class="checklist">
+            <p style="color:#ff7a00; font-weight:700; margin-bottom:12px;">CRITÉRIOS MÍNIMOS (Todos obrigatórios)</p>
+            <div class="checklist-item"><div class="check"></div>Empresa com 10+ colaboradores?</div>
+            <div class="checklist-item"><div class="check"></div>Faturamento acima de R$ 1 milhão/ano?</div>
+            <div class="checklist-item"><div class="check"></div>Decisor disponível para a reunião?</div>
+            <div class="checklist-item"><div class="check"></div>Empresa em operação ativa?</div>
+        </div>
+
+        <div class="checklist">
+            <p style="color:#ff7a00; font-weight:700; margin-bottom:12px;">PILARES DE ECONOMIA (Quanto mais, melhor)</p>
+            <div class="checklist-item"><div class="check"></div>Plano de saúde empresarial ≥ R$ 5.000/mês (4+ anos)?</div>
+            <div class="checklist-item"><div class="check"></div>Conta de energia ≥ R$ 3.000/mês?</div>
+            <div class="checklist-item"><div class="check"></div>3+ financiamentos ativos?</div>
+            <div class="checklist-item"><div class="check"></div>2+ fornecedores recorrentes?</div>
+        </div>
+    </div>
+    <!-- SEÇÃO 5: RAMPAGEM -->
+    <div class="section" id="rampagem">
+        <span class="section-number">5</span>
+        <h2>Processo de Rampagem (Onboarding)</h2>
+        <p class="section-desc">O ramp-up do novo SDR é dividido em 3 fases ao longo do primeiro mês.</p>
+
+        <div class="flow">
+            <div class="flow-step">
+                <div class="flow-line">
+                    <div class="flow-dot"></div>
+                    <div class="flow-connector"></div>
+                </div>
+                <div class="flow-content">
+                    <h4>FASE 1 — Dia 1 ao 10 | Imersão e Capacitação</h4>
+                    <p>Aulas teóricas sobre produto/serviço • Conhecer CRM e sistema • História da empresa • Aulas, vídeos, materiais • Shadowing com SDRs experientes • Roleplay com time e individual • Estudar ICP e Dashboard • <strong style="color:#ff4444">NÃO faz ligações reais</strong></p>
+                </div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line">
+                    <div class="flow-dot"></div>
+                    <div class="flow-connector"></div>
+                </div>
+                <div class="flow-content">
+                    <h4>FASE 2 — Dia 11 ao 20 | Operação Assistida</h4>
+                    <p>Começa a fazer ligações reais • Leads com +15 dias na base (mais frios) • Continua roleplay com time • Líder monitora e dá feedback diário • Foco em praticar qualificação (ICP)</p>
+                </div>
+            </div>
+            <div class="flow-step">
+                <div class="flow-line">
+                    <div class="flow-dot"></div>
+                    <div class="flow-connector" style="background:transparent;"></div>
+                </div>
+                <div class="flow-content">
+                    <h4>FASE 3 — Dia 21 ao 30 | Operação Nível 2</h4>
+                    <p>Recebe leads medianos (mais quentes) • Maior autonomia • Deve dominar todos os scripts • Objetivo: primeiros agendamentos qualificados dentro do ICP</p>
+                </div>
+            </div>
+        </div>
+
+        <h3>Progressão de Meta Pós-Rampagem</h3>
+
+        <div class="card">
+            <div style="margin-bottom:16px;">
+                <p style="color:#ccc; font-size:13px;"><strong>1º Mês</strong> — Fase de aprendizado (foco em processo)</p>
+                <div class="progress-bar"><div class="progress-fill" style="width:10%;"></div></div>
+            </div>
+            <div style="margin-bottom:16px;">
+                <p style="color:#ccc; font-size:13px;"><strong>2º Mês</strong> — 60% da meta do time</p>
+                <div class="progress-bar"><div class="progress-fill" style="width:60%;"></div></div>
+            </div>
+            <div>
+                <p style="color:#ccc; font-size:13px;"><strong>3º Mês</strong> — 100% da meta do time (rampagem concluída)</p>
+                <div class="progress-bar"><div class="progress-fill" style="width:100%;"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO 6: ROTINA DIÁRIA -->
+    <div class="section" id="rotina">
+        <span class="section-number">6</span>
+        <h2>Rotina Diária do SDR</h2>
+        <p class="section-desc">Estrutura do dia a dia na operação.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Horário</th>
+                        <th>Atividade</th>
+                        <th>Detalhes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong style="color:#ff7a00">10h00</strong></td>
+                        <td>📧 Remailing / Lembretes</td>
+                        <td>Enviar lembretes (e-mail/WhatsApp) das reuniões que acontecem no dia</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:#ff7a00">10h30</strong></td>
+                        <td>📞 Início da Operação</td>
+                        <td>Ligar para leads novos e fazer follow-ups agendados</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:#ff7a00">10h30 – 17h+</strong></td>
+                        <td>🔥 Operação Ativa</td>
+                        <td>Mínimo 5h ativo no discador. Enquanto disca, trabalhar base (WhatsApp, CRM, qualificação)</td>
+                    </tr>
+                    <tr>
+                        <td><strong style="color:#ff7a00">Final do dia</strong></td>
+                        <td>🗂️ Ajuste de CRM</td>
+                        <td>Atualizar status de todos os leads, agendar follow-ups, registrar notas</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SEÇÃO 7: FOLLOW-UP -->
+    <div class="section" id="followup">
+        <span class="section-number">7</span>
+        <h2>Cadência de Follow-Up (Pré-Vendas)</h2>
+        <p class="section-desc">A cadência de follow-up é a espinha dorsal da operação.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Etapa</th>
+                        <th>Situação do Lead</th>
+                        <th>Ação do SDR</th>
+                        <th>Temp.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Follow 1</strong></td>
+                        <td>Lead entrou hoje, fez cadastro</td>
+                        <td>Ligar + mensagem. Se não atendeu, registrar e tentar novamente</td>
+                        <td><span class="tag tag-hot">Quente</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Follow 2</strong></td>
+                        <td>Falou, entendeu o produto, não agendou</td>
+                        <td>Transição — argumentos de valor, escassez, cases</td>
+                        <td><span class="tag tag-warm">Morno</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Follow 3</strong></td>
+                        <td>Quer agendar, falta marcar horário</td>
+                        <td>Definir data/hora. Não deixar esfriar</td>
+                        <td><span class="tag tag-hot">Muito Quente</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Follow 4</strong></td>
+                        <td>Lead reagendou</td>
+                        <td>Máximo de 3 reagendamentos</td>
+                        <td><span class="tag tag-warm">Morno → Frio</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Follow 5</strong></td>
+                        <td>Lead Premium (Gold) — alto valor</td>
+                        <td>Follow longo e personalizado. Head pode intervir</td>
+                        <td><span class="tag tag-vip">VIP</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Follow 6</strong></td>
+                        <td>15 dias sem resposta</td>
+                        <td>Troca de SDR (Sales Farmer ou outro)</td>
+                        <td><span class="tag tag-cold">Frio</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout callout-yellow">
+            <strong>⚠️ Regras de Follow-Up</strong>
+            • Máximo de 3 reagendamentos por lead (Follow 4)<br>
+            • 15 dias sem resposta → troca obrigatória de SDR (Follow 6)<br>
+            • Leads Premium/Gold (Follow 5) → Head pode assumir contato direto
+        </div>
+    </div>
+
+    <!-- SEÇÃO 8: DASHBOARD -->
+    <div class="section" id="dashboard">
+        <span class="section-number">8</span>
+        <h2>Dashboard SDR — Métricas e KPIs</h2>
+        <p class="section-desc">Todas as métricas que o SDR é cobrado, divididas em Atividade, Conversão e Resultados.</p>
+
+        <h3>8.1 Atividade (Volume Operacional)</h3>
+
+        <div class="metric-grid">
+            <div class="metric-card">
+                <div class="metric-value">160</div>
+                <div class="metric-label">Ligações / Dia</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">160</div>
+                <div class="metric-label">Conversas WhatsApp / Dia</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">5h</div>
+                <div class="metric-label">Tempo em Discador / Dia</div>
+            </div>
+        </div>
+
+        <div class="callout callout-gray">
+            <strong>💡 Observação</strong>
+            Enquanto o discador roda as ligações, o SDR deve trabalhar paralelamente a base via WhatsApp, CRM e qualificação de leads.
+        </div>
+
+        <h3>8.2 Conversão (Eficiência do Processo)</h3>
+
+        <h4>Taxa de Contato</h4>
+        <div class="card">
+            <p style="font-size:13px; color:#ccc;"><strong style="color:#ff7a00;">Meta:</strong> Conforme benchmark e média da operação</p>
+            <p style="font-size:12px; color:#888;">Fórmula: Leads contatados ÷ Leads trabalhados</p>
+        </div>
+
+        <h4>Taxa de Agendamento por Origem</h4>
+        <div class="metric-grid">
+            <div class="metric-card">
+                <div class="metric-value">20%</div>
+                <div class="metric-label">Leads de Aplicação</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">15%</div>
+                <div class="metric-label">Leads de Aquisição</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">6%</div>
+                <div class="metric-label">Prospecção Outbound</div>
+            </div>
+        </div>
+
+        <h4>Outras Taxas de Conversão</h4>
+        <div class="metric-grid">
+            <div class="metric-card">
+                <div class="metric-value">75%</div>
+                <div class="metric-label">Comparecimento (Show Rate)</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">≤20%</div>
+                <div class="metric-label">No-Show (Máximo)</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">75%</div>
+                <div class="metric-label">Taxa de Qualificação</div>
+            </div>
+        </div>
+
+        <p style="font-size:12px; color:#666; margin-top:8px;">Taxa de Qualificação = Reuniões qualificadas ÷ Reuniões realizadas</p>
+
+        <h3>8.3 Resultados (Impacto no Negócio)</h3>
+
+        <div class="metric-grid">
+            <div class="metric-card">
+                <div class="metric-value">80</div>
+                <div class="metric-label">Reuniões Realizadas / Mês</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value">95%</div>
+                <div class="metric-label">Reuniões Qualificadas (ICP)</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">💰 Receita Gerada pelo Pipeline</h4>
+            <p style="font-size:13px; color:#ccc;">Valor total de contratos e oportunidades geradas a partir das reuniões originadas pelo SDR.</p>
+            <p style="font-size:12px; color:#888; margin-top:6px;">Acompanhamento mensal. Conecta o trabalho do SDR ao resultado financeiro da empresa.</p>
+        </div>
+
+        <h3>8.4 Indicadores Oficiais do SDR</h3>
+
+        <div class="card-grid">
+            <div class="card">
+                <h4 style="color:#ff7a00; margin-top:0;">📊 Atividade</h4>
+                <ul style="list-style:none; padding:0;">
+                    <li style="padding:4px 0; font-size:13px; color:#ccc;">✅ Ligações realizadas</li>
+                    <li style="padding:4px 0; font-size:13px; color:#ccc;">✅ Conversas WhatsApp realizadas</li>
+                    <li style="padding:4px 0; font-size:13px; color:#ccc;">✅ Horas ativas em discador</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4 style="color:#ff7a00; margin-top:0;">🔄 Conversão</h4>
+                <ul style="list-style:none; padding:0;">
+                    <li style="padding:4px 0; font-size:13px; color:#ccc;">✅ Taxa de contato</li>
+                    <li style="padding:4px 0; font-size:13px; color:#ccc;">✅ Taxa de agendamento</li>
+                    <li style="padding:4px 0; font-size:13px; color:#ccc;">✅ Taxa de comparecimento</li>
+                    <li style="padding:4px 0; font-size:13px; color:#ccc;">✅ Taxa de no-show</li>
+                    <li style="padding:4px 0; font-size:13px; color:#ccc;">✅ Taxa de qualificação</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4 style="color:#ff7a00; margin-top:0;">🏆 Resultado</h4>
+                <ul style="list-style:none; padding:0;">
+                    <li style="padding:4px 0; font-size:13px; color:#ccc;">✅ Reuniões realizadas</li>
+                    <li style="padding:4px 0; font-size:13px; color:#ccc;">✅ Reuniões qualificadas</li>
+                    <li style="padding:4px 0; font-size:13px; color:#ccc;">✅ Receita gerada pelo pipeline</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="callout callout-orange">
+            <strong>🎯 Princípio do Dashboard</strong>
+            O SDR não é avaliado apenas por volume de atividade. O principal objetivo é gerar reuniões qualificadas que compareçam, estejam dentro do ICP e alimentem um pipeline saudável para o time de fechamento.
+        </div>
+    </div>
+
+    <!-- SEÇÃO 9: FLAGS -->
+    <div class="section" id="flags">
+        <span class="section-number">9</span>
+        <h2>Flags de Performance</h2>
+        <p class="section-desc">Monitoramento da saúde da operação do SDR com ações corretivas rápidas.</p>
+
+        <!-- GREEN FLAG -->
+        <div class="flag-card flag-green">
+            <h4 style="color:#44cc44;">🟢 GREEN FLAG — Operação Saudável</h4>
+            <ul>
+                <li>160+ ligações por dia</li>
+                <li>160+ conversas WhatsApp por dia</li>
+                <li>5h+ em discador</li>
+                <li>Comparecimento acima de 75%</li>
+                <li>Qualificação acima de 75%</li>
+                <li>No-show abaixo de 20%</li>
+                <li>Meta de reuniões em linha com o planejado</li>
+            </ul>
+            <div class="callout callout-gray" style="margin-top:12px; margin-bottom:0;">
+                <strong>Ação:</strong>
+                Manter padrão operacional. Compartilhar boas práticas com o time. Reconhecer e celebrar resultados.
+            </div>
+        </div>
+
+        <!-- YELLOW FLAG -->
+        <div class="flag-card flag-yellow">
+            <h4 style="color:#ffcc00;">🟡 YELLOW FLAG — Atenção</h4>
+            <ul>
+                <li>Comparecimento entre 65% e 75%</li>
+                <li>Qualificação entre 65% e 75%</li>
+                <li>No-show entre 20% e 30%</li>
+                <li>Queda nas taxas de contato ou agendamento</li>
+            </ul>
+            <div class="callout callout-yellow" style="margin-top:12px; margin-bottom:0;">
+                <strong>Ação:</strong>
+                Revisão de scripts • Auditoria de CRM • Escuta de ligações pela liderança • Reforço de treinamento pontual.
+            </div>
+        </div>
+
+        <!-- RED FLAG -->
+        <div class="flag-card flag-red">
+            <h4 style="color:#ff4444;">🔴 RED FLAG — Intervenção Imediata</h4>
+            <ul>
+                <li>Comparecimento abaixo de 65%</li>
+                <li>Qualificação abaixo de 65%</li>
+                <li>No-show acima de 30%</li>
+                <li>Meta de atividade não cumprida de forma recorrente</li>
+            </ul>
+            <div class="callout callout-red" style="margin-top:12px; margin-bottom:0;">
+                <strong>Ação:</strong>
+                Auditoria completa da operação • Acompanhamento diário pela liderança • Reciclagem obrigatória • Plano de Melhoria Individual (PDI) com prazos e metas claras.
+            </div>
+        </div>
+    </div>
+    <!-- SEÇÃO 10: REGRAS OPERACIONAIS -->
+    <div class="section" id="regras">
+        <span class="section-number">10</span>
+        <h2>Regras Operacionais</h2>
+        <p class="section-desc">Regras inegociáveis da operação de pré-vendas.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Regra</th>
+                        <th>Detalhamento</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Ligações/dia</strong></td><td>Mínimo 160 ligações</td></tr>
+                    <tr><td><strong>Conversas WhatsApp/dia</strong></td><td>Mínimo 160 conversas</td></tr>
+                    <tr><td><strong>Tempo no discador</strong></td><td>Mínimo 5h/dia</td></tr>
+                    <tr><td><strong>Multitarefa</strong></td><td>Enquanto o discador roda, trabalhar a base (WhatsApp, CRM)</td></tr>
+                    <tr><td><strong>Registro no CRM</strong></td><td>Obrigatório ao final de cada dia — todos os leads atualizados</td></tr>
+                    <tr><td><strong>Comparecimento mínimo p/ bônus</strong></td><td>70% (no-show máximo de 30%)</td></tr>
+                    <tr><td><strong>Reagendamento máximo</strong></td><td>3 vezes por lead</td></tr>
+                    <tr><td><strong>Troca de SDR</strong></td><td>Após 15 dias sem resposta do lead</td></tr>
+                    <tr><td><strong>Reuniões qualificadas</strong></td><td>Só contam reuniões com leads dentro do ICP</td></tr>
+                    <tr><td><strong>Feedback do Closer</strong></td><td>Se reunião desqualificada, Closer registra motivo</td></tr>
+                    <tr><td><strong>Leads Premium (Gold)</strong></td><td>Head pode intervir diretamente</td></tr>
+                    <tr><td><strong>Leads fora do ICP</strong></td><td>NÃO agendar — registrar no CRM com motivo</td></tr>
+                    <tr><td><strong>Meta de reuniões</strong></td><td>80 reuniões realizadas por mês</td></tr>
+                    <tr><td><strong>Meta de qualificação</strong></td><td>95% das reuniões dentro do ICP</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SEÇÃO 11: REMUNERAÇÃO -->
+    <div class="section" id="remuneracao">
+        <span class="section-number">11</span>
+        <h2>Remuneração e Comissionamento</h2>
+        <p class="section-desc">Estrutura de ganhos do SDR.</p>
+
+        <div class="metric-grid">
+            <div class="metric-card">
+                <div class="metric-value" style="font-size:22px;">R$ 2.500 – 3.000</div>
+                <div class="metric-label">Salário Base</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-value" style="font-size:22px;">R$ 700</div>
+                <div class="metric-label">Comissão Fixa / Mês</div>
+            </div>
+        </div>
+
+        <h3>Tabela de Bônus Diário</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Agendamentos Qualificados no Dia</th>
+                        <th>Bônus do Dia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>5 agendamentos</strong></td><td style="color:#ff7a00; font-weight:700;">R$ 125</td></tr>
+                    <tr><td><strong>7 agendamentos</strong></td><td style="color:#ff7a00; font-weight:700;">R$ 210</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout callout-yellow">
+            <strong>⚠️ Condições para Recebimento do Bônus</strong>
+            • Bônus calculado diariamente, pago mensalmente<br>
+            • SDR precisa ter pelo menos 70% de taxa de comparecimento no mês<br>
+            • Abaixo de 70%, bônus pode ser revogado/ajustado
+        </div>
+
+        <div class="metric-grid">
+            <div class="metric-card">
+                <div class="metric-value" style="font-size:22px;">R$ 120</div>
+                <div class="metric-label">🏆 Melhor SDR do Mês</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO 12: SCRIPTS -->
+    <div class="section" id="scripts">
+        <span class="section-number">12</span>
+        <h2>Scripts Comerciais</h2>
+        <p class="section-desc">Scripts prontos para cada etapa da operação.</p>
+
+        <h3>12.1 Script de Prospecção (Primeiro Contato)</h3>
+
+        <div class="script-block">SDR: "Olá, [NOME]! Tudo bem? Aqui é o(a) [SEU NOME], da Economiza 360.
+
+Vi que você [demonstrou interesse / se cadastrou / foi indicado], e o motivo do meu contato é bem rápido:
+
+Nós ajudamos empresas a reduzir custos operacionais — em áreas como plano de saúde, energia, financiamentos e fornecedores — sem precisar mudar nada na operação. Nossos clientes costumam economizar de 15% a 40% nessas áreas.
+
+Só pra eu entender se faz sentido a gente conversar:
+
+- Quantos colaboradores a empresa tem hoje?
+- Vocês possuem plano de saúde empresarial?
+- Têm financiamentos ativos ou um gasto relevante com energia?
+
+[QUALIFICAR COM BASE NO ICP / CHECKLIST]
+
+Perfeito! Pelo que você me disse, a [EMPRESA] tem um perfil muito parecido com empresas que a gente já ajudou a economizar bastante.
+
+O próximo passo seria uma reunião de [X] minutos com nosso especialista, onde ele vai fazer uma análise gratuita do potencial de economia da sua empresa. Sem compromisso.
+
+Consigo encaixar [DATA] às [HORA] ou [DATA] às [HORA]. Qual fica melhor pra você?"</div>
+
+        <h3>12.2 Script de Qualificação (Perguntas-Chave)</h3>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">Critérios Mínimos</h4>
+            <div class="script-block" style="margin-bottom:0;">"Quantos colaboradores a empresa tem hoje?"
+"Consegue me dar uma ideia do faturamento anual da empresa?"
+"Quem seria a pessoa que participa das decisões financeiras? Ela conseguiria estar na reunião?"
+"A empresa está em operação normal atualmente?"</div>
+        </div>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">Pilar 1 — Plano de Saúde</h4>
+            <div class="script-block" style="margin-bottom:0;">"Vocês têm plano de saúde empresarial hoje?"
+"Qual a operadora? Bradesco, SulAmérica, Amil...?"
+"Há quanto tempo vocês têm esse contrato?"
+"Sabe me dizer mais ou menos quanto pagam por mês?"</div>
+        </div>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">Pilar 2 — Energia</h4>
+            <div class="script-block" style="margin-bottom:0;">"A empresa tem um gasto relevante com energia elétrica?"
+"Consegue me dar uma ideia de quanto pagam por mês?"</div>
+        </div>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">Pilar 3 — Financiamentos</h4>
+            <div class="script-block" style="margin-bottom:0;">"Vocês possuem financiamentos ativos? Capital de giro, veículos, máquinas?"
+"Quantos contratos de financiamento têm em aberto?"</div>
+        </div>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">Pilar 4 — Fornecedores</h4>
+            <div class="script-block" style="margin-bottom:0;">"Trabalham com fornecedores fixos para a operação?"
+"Quantos fornecedores principais vocês têm hoje?"</div>
+        </div>
+
+        <h3>12.3 Script de Confirmação (Lembrete de Reunião)</h3>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">📅 Mensagem — 1 dia antes</h4>
+            <div class="script-block" style="margin-bottom:0;">"Olá, [NOME]! Tudo bem? Aqui é o(a) [SEU NOME], da Economiza 360.
+
+Passando pra confirmar sua reunião amanhã, [DIA], às [HORA], com nosso especialista.
+
+Nessa conversa, ele vai analisar o potencial de economia da [EMPRESA] em áreas como plano de saúde, energia, financiamentos e fornecedores.
+
+Segue o link da reunião: [LINK]
+
+Pode confirmar pra mim? Obrigado(a)!"</div>
+        </div>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">⏰ Mensagem — No dia (1h antes)</h4>
+            <div class="script-block" style="margin-bottom:0;">"Oi, [NOME]! Só um lembrete rápido: sua reunião com a Economiza 360 é HOJE às [HORA].
+
+Link: [LINK]
+
+Te espero lá! Qualquer coisa, me chama aqui."</div>
+        </div>
+
+        <h3>12.4 Script de Reagendamento (No-Show)</h3>
+
+        <div class="script-block">"Olá, [NOME]! Tudo bem? Aqui é o(a) [SEU NOME], da Economiza 360.
+
+Percebi que não conseguimos nos encontrar na reunião de [DATA]. Sei que a correria do dia a dia é grande, acontece mesmo!
+
+Como o potencial de economia da [EMPRESA] é bastante relevante, quero garantir que você não perca essa oportunidade.
+
+Consigo reagendar pra [DATA 1] às [HORA] ou [DATA 2] às [HORA]. Qual funciona melhor?
+
+Lembrando: são apenas [X] minutos e pode gerar uma economia significativa pra sua empresa."
+
+[MÁXIMO DE 3 TENTATIVAS DE REAGENDAMENTO]</div>
+    </div>
+
+    <!-- SEÇÃO 13: GUIA DE OBJEÇÕES -->
+    <div class="section" id="objecoes">
+        <span class="section-number">13</span>
+        <h2>Guia de Objeções (22+)</h2>
+        <p class="section-desc">Técnica <strong style="color:#ff7a00">E.R.C.</strong> — Empatia → Reframe → CTA.</p>
+
+        <div class="callout callout-orange">
+            <strong>🧠 Técnica E.R.C.</strong>
+            <strong style="color:#ff7a00;">E</strong> = Empatia — Validar o sentimento. Nunca confrontar.<br>
+            <strong style="color:#ff7a00;">R</strong> = Reframe — Ressignificar. Mudar a perspectiva.<br>
+            <strong style="color:#ff7a00;">C</strong> = CTA — Direcionar para a ação (agendar).
+        </div>
+
+        <h3>Categoria 1: Tempo</h3>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>❶ "Não tenho tempo agora"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Entendo perfeitamente, [NOME]. Sei que a rotina é intensa."</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Justamente por isso, a reunião é curta — apenas [X] minutos. Muitos clientes disseram a mesma coisa antes de descobrir que estavam deixando dinheiro na mesa."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Posso encaixar num horário mais tranquilo? Que tal [DATA] às [HORA]?"</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>❷ "Estou em reunião / Ligou em má hora"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Desculpa pela interrupção!"</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Ajudamos empresas a economizar de 15% a 40%. Só preciso de 2 minutinhos num momento melhor."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Qual o melhor horário pra retornar? Hoje à tarde ou amanhã?"</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>❸ "Me liga semana que vem"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Claro, sem problemas!"</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Só pra não te ligar num horário ruim..."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Qual dia e horário da semana que vem funciona melhor?" (Nunca aceitar vago)</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>❹ "Final do mês/trimestre é corrido"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Imagino! Essa época é sempre puxada."</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "E se a gente agendar pro início do próximo mês?"</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Posso marcar dia [DATA]? São apenas [X] minutos."</p>
+            </div>
+        </div>
+
+        <h3>Categoria 2: Interesse</h3>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>❺ "Não estou interessado"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Entendo e respeito totalmente."</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Se eu te mostrasse que a [EMPRESA] pode estar pagando R$X a mais por mês — sem mudar nada — faria sentido dar uma olhada?"</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Análise gratuita e sem compromisso. Apenas [X] minutos."</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>❻ "Não preciso disso"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Entendo! Provavelmente já têm boa gestão."</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "A maioria dos clientes achava o mesmo — até descobrirem 15% a 40% escondidos nos contratos."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Que tal validar em [X] minutos? Se não achar nada, pelo menos terá certeza."</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>❼ "Minha empresa é pequena demais"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Entendo a preocupação!"</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Quantos colaboradores têm? [QUALIFICAR] — Muitas empresas do porte se surpreendem."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Vale conferir em [X] minutinhos?"</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>❽ "Não acredito que funcione"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Faz sentido ter dúvida. Cada empresa é diferente."</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Análise personalizada e gratuita. Se não houver potencial, falamos com transparência."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Posso agendar [X] minutos pra tirar essa dúvida?"</p>
+            </div>
+        </div>
+
+        <h3>Categoria 3: Decisão</h3>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>❾ "Preciso pensar"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Com certeza, é importante refletir."</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "O que exatamente quer avaliar? A reunião mostra números reais — muitas vezes o 'pensar' se resolve com os dados."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Que tal agendar e usar [X] minutos pra ter clareza total?"</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>❿ "Preciso falar com meu sócio"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Faz todo sentido envolver ele(a)!"</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "O ideal é que esteja na reunião também. Assim saem com visão completa."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Consegue verificar a agenda dele(a)? Que tal [DATA]?"</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>⓫ "Vou consultar minha esposa / consultor"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Claro, importante ter alinhamento!"</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "E se agendasse com essa pessoa junto?"</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Qual horário funcionaria pra vocês dois?"</p>
+            </div>
+        </div>
+
+        <h3>Categoria 4: Canal</h3>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>⓬ "Me manda por e-mail"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Posso enviar sim!"</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Material genérico não mostra o potencial real da SUA empresa. A reunião é personalizada."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Te envio o material E agendo a reunião. Que tal [DATA]?"</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>⓭ "Prefiro resolver por mensagem"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Entendo a praticidade!"</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Por mensagem fica difícil mostrar os detalhes. Videochamada rápida, do celular mesmo."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "São apenas [X] minutos. [DATA] às [HORA]?"</p>
+            </div>
+        </div>
+
+        <h3>Categoria 5: Concorrência / Desconfiança</h3>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>⓮ "Já tenho quem cuida disso"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Ótimo! Vocês se preocupam com gestão."</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Nossa abordagem é complementar. Muitos clientes já tinham assessoria e encontraram economias extras."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Vale uma segunda opinião gratuita? São apenas [X] minutos."</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>⓯ "Já fiz e não deu resultado"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Entendo a frustração."</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Análise gratuita, sem compromisso. Modelo baseado em resultado — só paga se economizar."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Chance sem risco. [X] minutos podem fazer diferença."</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>⓰ "Parece bom demais pra ser verdade"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Natural pensar assim!"</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Trabalhamos com números concretos. Especialista analisa dados reais. Sem achismo."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Valide por conta própria. [X] minutos gratuitos."</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>⓱ "Vocês cobram?" / "Quanto custa?"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Pergunta muito boa!"</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Análise 100% gratuita. Só ganhamos se gerar economia pra você. Risco zero."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Posso agendar a análise gratuita? [DATA] às [HORA]?"</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>⓲ "Quanto custa o serviço?"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Excelente pergunta!"</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Valor depende do potencial — modelo por performance. Primeiro passo é análise gratuita."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Na reunião entende tudo. Posso agendar [DATA]?"</p>
+            </div>
+        </div>
+
+        <h3>Categoria 6: Situacionais</h3>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>⓳ "Estamos em momento difícil"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Sinto muito, [NOME]. Sei que não é fácil."</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Justamente por isso — cada real economizado faz diferença agora."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "[X] minutos pra descobrir onde reduzir custos imediatamente?"</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>⓴ "Acabei de renovar contratos"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Entendo! Renovação recente é comum."</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Pós-renovação é onde encontramos maiores oportunidades — reajustes acima do necessário."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Check-up gratuito. Posso agendar [DATA]?"</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>㉑ "Não sou eu quem decide"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Sem problemas!"</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Quem seria o responsável? Posso falar diretamente."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Me passa o contato ou prefere agendar com essa pessoa?"</p>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>㉒ "Nunca ouvi falar da Economiza 360"</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <p><strong style="color:#ff7a00;">E:</strong> "Normal! Somos especializados em redução de custos."</p>
+                <p><strong style="color:#ff7a00;">R:</strong> "Já ajudamos diversas empresas. Posso enviar cases."</p>
+                <p><strong style="color:#ff7a00;">C:</strong> "Mando o material E agendo [X] minutos pra conhecer na prática?"</p>
+            </div>
+        </div>
+
+        <h3>Cheat Sheet — Resumo Rápido</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>#</th><th>Objeção</th><th>Palavra-Chave</th></tr></thead>
+                <tbody>
+                    <tr><td>1</td><td>Não tenho tempo</td><td>Reunião curta + dinheiro na mesa</td></tr>
+                    <tr><td>2</td><td>Estou em reunião</td><td>Melhor horário pra retornar?</td></tr>
+                    <tr><td>3</td><td>Me liga semana que vem</td><td>Dia e hora específicos</td></tr>
+                    <tr><td>4</td><td>Final do mês corrido</td><td>Início do próximo mês</td></tr>
+                    <tr><td>5</td><td>Não estou interessado</td><td>E se economizasse sem mudar nada?</td></tr>
+                    <tr><td>6</td><td>Não preciso disso</td><td>Maioria achava o mesmo</td></tr>
+                    <tr><td>7</td><td>Empresa pequena</td><td>Qualificar + se surpreendem</td></tr>
+                    <tr><td>8</td><td>Não acredito</td><td>Análise personalizada</td></tr>
+                    <tr><td>9</td><td>Preciso pensar</td><td>Números resolvem</td></tr>
+                    <tr><td>10</td><td>Falar com sócio</td><td>Incluir na reunião</td></tr>
+                    <tr><td>11</td><td>Consultar esposa</td><td>Agendar junto</td></tr>
+                    <tr><td>12</td><td>Manda por e-mail</td><td>Envio + agendo</td></tr>
+                    <tr><td>13</td><td>Por mensagem</td><td>Videochamada do celular</td></tr>
+                    <tr><td>14</td><td>Já tenho quem cuida</td><td>Segunda opinião</td></tr>
+                    <tr><td>15</td><td>Já fiz e não deu</td><td>Gratuita + por resultado</td></tr>
+                    <tr><td>16</td><td>Bom demais</td><td>Números concretos</td></tr>
+                    <tr><td>17</td><td>Vocês cobram?</td><td>Só paga se economizar</td></tr>
+                    <tr><td>18</td><td>Quanto custa?</td><td>Análise gratuita primeiro</td></tr>
+                    <tr><td>19</td><td>Momento difícil</td><td>Mais razão pra economizar</td></tr>
+                    <tr><td>20</td><td>Renovei contratos</td><td>Pós-renovação = oportunidade</td></tr>
+                    <tr><td>21</td><td>Não decido</td><td>Passar o decisor</td></tr>
+                    <tr><td>22</td><td>Nunca ouvi falar</td><td>Cases + reunião</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- SEÇÃO 14: TEMPLATES WHATSAPP -->
+    <div class="section" id="whatsapp">
+        <span class="section-number">14</span>
+        <h2>Templates WhatsApp por Follow</h2>
+        <p class="section-desc">Mensagens prontas para cada etapa. Sempre personalizar com nome do lead e empresa.</p>
+
+        <h3>Follow 1 — Lead Novo (Não Atendeu)</h3>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 1A — Primeira tentativa (logo após ligação)</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">Olá, [NOME]! Tudo bem? 😊
+
+Aqui é o(a) [SEU NOME], da Economiza 360.
+
+Tentei te ligar agora há pouco. O motivo do contato é bem rápido: vi que você [se cadastrou / demonstrou interesse] e queria te mostrar como empresas do seu segmento estão economizando de 15% a 40% em despesas como plano de saúde, energia, financiamentos e fornecedores.
+
+Tudo sem mudar nada na operação.
+
+Posso te ligar em outro horário? Qual seria melhor pra você?</div>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 1B — Segunda tentativa (algumas horas depois)</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">Oi, [NOME]! Aqui é o(a) [SEU NOME] da Economiza 360 novamente. 😊
+
+Sei que o dia a dia é corrido, por isso vou ser breve:
+
+Nós fazemos uma análise gratuita das despesas da sua empresa e mostramos onde vocês podem economizar — sem compromisso e sem custo.
+
+Empresas parecidas com a [EMPRESA] costumam recuperar valores significativos.
+
+Vale uma conversa rápida de 5 minutinhos? Posso te ligar amanhã às [HORA]?</div>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 1C — Terceira tentativa (dia seguinte)</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">[NOME], tudo bem?
+
+Última tentativa por aqui! 😅
+
+Só queria garantir que você não perdesse a oportunidade de descobrir quanto a [EMPRESA] pode economizar por mês em despesas que vocês já têm hoje.
+
+A análise é gratuita e leva poucos minutos.
+
+Se tiver interesse, me responde aqui com o melhor horário pra conversarmos. Se não fizer sentido, sem problemas! 👍</div>
+            </div>
+        </div>
+
+        <h3>Follow 2 — Falou, Não Agendou</h3>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 2A — Reforço de valor (1 dia depois)</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">Oi, [NOME]! Aqui é o(a) [SEU NOME] da Economiza 360. 😊
+
+Foi muito bom conversar com você [ontem/hoje cedo].
+
+Só queria reforçar: a análise que fazemos é 100% gratuita e sem compromisso. O nosso especialista vai olhar especificamente para a realidade da [EMPRESA] e mostrar onde estão as oportunidades de economia.
+
+Muitos empresários se surpreendem quando veem os números na tela.
+
+Posso agendar uma conversa rápida de [X] minutos? Que tal [DATA] às [HORA] ou [DATA] às [HORA]?</div>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 2B — Prova social (2-3 dias depois)</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">[NOME], tudo bem?
+
+Lembrei de você porque acabamos de concluir uma análise para uma empresa do segmento [SEGMENTO DO LEAD] e o resultado foi impressionante:
+
+💰 Economia de R$ [VALOR] por mês só revisando [plano de saúde / energia / financiamentos].
+
+A [EMPRESA] tem um perfil muito parecido e pode ter resultados semelhantes.
+
+Que tal agendarmos 20 minutinhos pra eu te mostrar as possibilidades? Sem compromisso!</div>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 2C — Urgência/Escassez (4-5 dias depois)</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">Oi, [NOME]!
+
+Passando pra avisar que estamos com a agenda do nosso especialista bem concorrida essa semana.
+
+Como a [EMPRESA] tem um perfil com alto potencial de economia, quero garantir um horário pra vocês antes que a agenda feche.
+
+Consigo encaixar:
+📅 [DATA 1] às [HORA]
+📅 [DATA 2] às [HORA]
+
+Qual funciona melhor?</div>
+            </div>
+        </div>
+
+        <h3>Follow 3 — Quer Agendar, Falta Horário</h3>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 3A — Definir horário (imediato)</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">[NOME], perfeito! 🎯
+
+Vou te passar as opções disponíveis do nosso especialista:
+
+📅 [DATA 1] às [HORA]
+📅 [DATA 2] às [HORA]
+📅 [DATA 3] às [HORA]
+
+Qual desses horários encaixa melhor na sua agenda?
+
+A reunião dura em média [X] minutos e será por [videochamada/presencial].</div>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 3B — Não respondeu horário (1 dia depois)</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">Oi, [NOME]! Tudo bem?
+
+Enviei as opções de horário ontem — conseguiu dar uma olhada?
+
+A agenda do especialista está preenchendo rápido, então quero garantir o melhor horário pra você.
+
+📅 [DATA 1] às [HORA]
+📅 [DATA 2] às [HORA]
+
+Me confirma aqui que já deixo tudo reservado! ✅</div>
+            </div>
+        </div>
+
+        <h3>Follow 4 — Reagendamento (Máx. 3x)</h3>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 4A — Primeiro reagendamento</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">Oi, [NOME]! Sem problemas com o reagendamento! Acontece mesmo. 😊
+
+Vamos remarcar?
+
+📅 [DATA 1] às [HORA]
+📅 [DATA 2] às [HORA]
+
+A reunião é rapidinha e pode gerar uma economia significativa pra [EMPRESA].
+
+Qual horário funciona melhor?</div>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 4B — Segundo reagendamento</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">[NOME], entendo que a agenda está apertada!
+
+Vou te dar mais uma opção:
+
+📅 [DATA 1] às [HORA]
+📅 [DATA 2] às [HORA]
+
+São apenas [X] minutos e o potencial de economia da [EMPRESA] é real. Vale a pena esse tempinho!
+
+Me confirma? 🙏</div>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 4C — Terceiro e último reagendamento</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">[NOME], tudo bem?
+
+Essa é a minha última tentativa de reagendamento pra não te incomodar mais. 😅
+
+A análise é gratuita, dura [X] minutos e pode revelar uma economia de milhares de reais por mês pra [EMPRESA].
+
+Última chance:
+📅 [DATA 1] às [HORA]
+📅 [DATA 2] às [HORA]
+
+Se nenhum funcionar, sem problemas! Fico à disposição caso queira retomar no futuro. 👍</div>
+            </div>
+        </div>
+
+        <h3>Follow 5 — Lead Premium (Gold / VIP)</h3>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 5A — Abordagem VIP personalizada</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">Olá, [NOME]! Tudo bem?
+
+Aqui é o(a) [SEU NOME], da Economiza 360.
+
+Analisamos brevemente o perfil da [EMPRESA] e identificamos um potencial muito relevante de economia nas áreas de [CITAR PILARES].
+
+Pelo porte e perfil da empresa, acredito que os resultados podem ser bastante expressivos.
+
+Inclusive, nosso diretor(a) [NOME DO HEAD] gostaria de participar pessoalmente dessa conversa com você.
+
+Podemos agendar uma reunião exclusiva de [X] minutos?
+
+📅 [DATA 1] às [HORA]
+📅 [DATA 2] às [HORA]
+
+Será um prazer atendê-lo(a) diretamente.</div>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 5B — Head entrando em contato</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">[NOME], boa tarde!
+
+Aqui é o(a) [NOME DO HEAD], [CARGO] da Economiza 360.
+
+O(A) [NOME DO SDR] da minha equipe me passou o perfil da [EMPRESA] e fiquei impressionado(a) com o potencial de economia que identificamos.
+
+Empresas com o perfil de vocês costumam recuperar valores na casa de [FAIXA DE VALOR] por mês.
+
+Gostaria de conversar pessoalmente com você sobre isso. Posso te ligar em [DATA] às [HORA]?
+
+Seria uma conversa rápida e sem compromisso.
+
+Abraço!</div>
+            </div>
+        </div>
+
+        <h3>Follow 6 — Lead Frio (15 dias sem resposta)</h3>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 6A — Novo SDR assumindo</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">Olá, [NOME]! Tudo bem?
+
+Aqui é o(a) [NOME DO NOVO SDR], da Economiza 360.
+
+Estou entrando em contato porque identificamos que a [EMPRESA] tem um perfil com grande potencial de economia — e não quero que essa oportunidade passe despercebida.
+
+Nós ajudamos empresas a reduzir custos em plano de saúde, energia, financiamentos e fornecedores. Tudo sem mudar nada na operação.
+
+Posso te explicar em 2 minutos como funciona? Qual o melhor horário pra uma ligação rápida?</div>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 6B — Abordagem diferente (Farmer)</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">[NOME], tudo bem?
+
+Sei que recebeu contato nosso antes e talvez não tenha sido o melhor momento. Sem problemas!
+
+Mas queria te fazer uma pergunta rápida:
+
+Se eu te mostrasse que a [EMPRESA] pode estar pagando mais do que deveria em plano de saúde, energia ou financiamentos, você teria 5 minutos pra ouvir?
+
+A análise é 100% gratuita e sem compromisso.
+
+Se fizer sentido, me responde aqui. Se não, sem problemas também! 👍</div>
+            </div>
+        </div>
+
+        <div class="accordion">
+            <button class="accordion-btn" onclick="toggleAccordion(this)"><span>📱 6C — Última tentativa (Farmer)</span><span class="arrow">▼</span></button>
+            <div class="accordion-content">
+                <div class="script-block">[NOME], última mensagem por aqui! 😊
+
+Só quero deixar registrado: a Economiza 360 pode ajudar a [EMPRESA] a economizar de 15% a 40% em despesas operacionais.
+
+Se em algum momento fizer sentido pra você, é só me chamar nesse número que te atendo com prioridade.
+
+Desejo sucesso! 🚀</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO 15: PDI -->
+    <div class="section" id="pdi">
+        <span class="section-number">15</span>
+        <h2>Modelo de PDI (Plano de Desenvolvimento Individual)</h2>
+        <p class="section-desc">Para SDRs em Yellow ou Red Flag. Documento com diagnóstico, ações e checkpoints.</p>
+
+        <h3>Cabeçalho do PDI</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Campo</th><th>Preenchimento</th></tr></thead>
+                <tbody>
+                    <tr><td>Nome do SDR</td><td>[Nome completo]</td></tr>
+                    <tr><td>Data de início</td><td>[DD/MM/AAAA]</td></tr>
+                    <tr><td>Data de revisão</td><td>[DD/MM/AAAA — 15 ou 30 dias]</td></tr>
+                    <tr><td>Gestor responsável</td><td>[Nome do líder/Head]</td></tr>
+                    <tr><td>Flag atual</td><td>[ ] Yellow &nbsp; [ ] Red</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>1. Diagnóstico — Métricas vs. Metas</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Indicador</th><th>Meta</th><th>Atual</th><th>Gap</th></tr></thead>
+                <tbody>
+                    <tr><td>Ligações/dia</td><td>160</td><td>[ATUAL]</td><td>[GAP]</td></tr>
+                    <tr><td>WhatsApp/dia</td><td>160</td><td>[ATUAL]</td><td>[GAP]</td></tr>
+                    <tr><td>Tempo discador</td><td>5h</td><td>[ATUAL]</td><td>[GAP]</td></tr>
+                    <tr><td>Taxa contato</td><td>Benchmark</td><td>[ATUAL]</td><td>[GAP]</td></tr>
+                    <tr><td>Taxa agendamento</td><td>20%/15%/6%</td><td>[ATUAL]</td><td>[GAP]</td></tr>
+                    <tr><td>Comparecimento</td><td>75%</td><td>[ATUAL]</td><td>[GAP]</td></tr>
+                    <tr><td>No-show</td><td>Máx. 20%</td><td>[ATUAL]</td><td>[GAP]</td></tr>
+                    <tr><td>Qualificação</td><td>75%</td><td>[ATUAL]</td><td>[GAP]</td></tr>
+                    <tr><td>Reuniões/mês</td><td>80</td><td>[ATUAL]</td><td>[GAP]</td></tr>
+                    <tr><td>Reuniões qualificadas</td><td>95%</td><td>[ATUAL]</td><td>[GAP]</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>2. Problemas e Causas Raiz</h3>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">Problemas Identificados</h4>
+            <div class="table-wrapper" style="margin-bottom:0;">
+                <table>
+                    <thead><tr><th>#</th><th>Problema</th><th>Evidência</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>[Ex: Baixo comparecimento]</td><td>[Ex: 58% nos últimos 15 dias]</td></tr>
+                        <tr><td>2</td><td>[Ex: Leads fora do ICP]</td><td>[Ex: 35% desqualificadas]</td></tr>
+                        <tr><td>3</td><td>[Ex: Volume abaixo da meta]</td><td>[Ex: 110 ligações/dia]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">Causas Raiz</h4>
+            <div class="table-wrapper" style="margin-bottom:0;">
+                <table>
+                    <thead><tr><th>#</th><th>Causa</th><th>Identificação</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>[Ex: Não usa script confirmação]</td><td>[Escuta de ligações]</td></tr>
+                        <tr><td>2</td><td>[Ex: Qualificação superficial]</td><td>[Auditoria CRM]</td></tr>
+                        <tr><td>3</td><td>[Ex: Falta disciplina horário]</td><td>[Relatório discador]</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <h3>3. Plano de Ação</h3>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">Correção Imediata (Dias 1-7)</h4>
+            <div class="table-wrapper" style="margin-bottom:0;">
+                <table>
+                    <thead><tr><th>#</th><th>Ação</th><th>Responsável</th><th>Prazo</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>Escuta de 5 ligações/dia com feedback</td><td>Líder + SDR</td><td>Diário</td></tr>
+                        <tr><td>2</td><td>Roleplay individual no ponto fraco</td><td>Líder + SDR</td><td>3x/sem</td></tr>
+                        <tr><td>3</td><td>Revisão do script específico</td><td>SDR</td><td>[DATA]</td></tr>
+                        <tr><td>4</td><td>Auditoria diária do CRM</td><td>Líder</td><td>Diário</td></tr>
+                        <tr><td>5</td><td>Check-in 15min início do dia</td><td>Líder + SDR</td><td>Diário</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">Desenvolvimento (Dias 8-30)</h4>
+            <div class="table-wrapper" style="margin-bottom:0;">
+                <table>
+                    <thead><tr><th>#</th><th>Ação</th><th>Responsável</th><th>Prazo</th></tr></thead>
+                    <tbody>
+                        <tr><td>1</td><td>Reciclagem módulo ICP/Qualificação</td><td>SDR</td><td>[DATA]</td></tr>
+                        <tr><td>2</td><td>3 roleplays/semana com o time</td><td>SDR + Time</td><td>Semanal</td></tr>
+                        <tr><td>3</td><td>Shadowing com top performer (2x)</td><td>SDR</td><td>[DATA]</td></tr>
+                        <tr><td>4</td><td>Estudar Guia de Objeções completo</td><td>SDR</td><td>[DATA]</td></tr>
+                        <tr><td>5</td><td>Checklist qualificação em TODAS ligações</td><td>SDR</td><td>Imediato</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <h3>4. Metas Intermediárias</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Indicador</th><th>Meta PDI</th><th>Prazo</th></tr></thead>
+                <tbody>
+                    <tr><td>Ligações/dia</td><td>160 consistentemente</td><td>7 dias</td></tr>
+                    <tr><td>WhatsApp/dia</td><td>160 consistentemente</td><td>7 dias</td></tr>
+                    <tr><td>Tempo discador</td><td>5h/dia</td><td>7 dias</td></tr>
+                    <tr><td>Comparecimento</td><td>≥ 70%</td><td>15 dias</td></tr>
+                    <tr><td>Qualificação</td><td>≥ 70%</td><td>15 dias</td></tr>
+                    <tr><td>No-show</td><td>≤ 25%</td><td>15 dias</td></tr>
+                    <tr><td>Reuniões qualificadas</td><td>≥ 90%</td><td>30 dias</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h3>5. Checkpoints de Acompanhamento</h3>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">📍 Checkpoint 1 — Dia 7</h4>
+            <p style="font-size:13px; color:#ccc;">Volume atingiu meta? Melhora na qualificação? Participou dos roleplays? Feedback das escutas?</p>
+            <p style="font-size:12px; color:#888;"><strong>Decisão:</strong> [ ] Manter PDI &nbsp; [ ] Ajustar ações &nbsp; [ ] Escalar problema</p>
+        </div>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">📍 Checkpoint 2 — Dia 15</h4>
+            <p style="font-size:13px; color:#ccc;">Comparecimento subiu? Qualificação subiu? No-show reduziu? Metas intermediárias sendo cumpridas?</p>
+            <p style="font-size:12px; color:#888;"><strong>Decisão:</strong> [ ] Manter PDI &nbsp; [ ] Ajustar ações &nbsp; [ ] Escalar problema</p>
+        </div>
+
+        <div class="card">
+            <h4 style="color:#ff7a00; margin-top:0;">📍 Checkpoint Final — Dia 30</h4>
+            <p style="font-size:13px; color:#ccc;">Métricas voltaram ao Green? Evolução consistente? Feedback do Closer? Atitude e engajamento?</p>
+            <p style="font-size:12px; color:#888;"><strong>Decisão:</strong> [ ] PDI encerrado com sucesso &nbsp; [ ] Estender +15 dias &nbsp; [ ] Reunião com RH</p>
+        </div>
+
+        <h3>6. Decisão Final</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead><tr><th>Resultado</th><th>Ação</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="tag tag-green">Green Flag</span></td><td>PDI encerrado. Monitoramento leve por +15 dias</td></tr>
+                    <tr><td><span class="tag tag-yellow">Yellow Flag</span></td><td>Estender PDI +15 dias com ações ajustadas</td></tr>
+                    <tr><td><span class="tag tag-red">Red Flag mantido</span></td><td>Reunião com RH. Avaliar desligamento ou realocação</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SEÇÃO 16: PRINCÍPIO DA OPERAÇÃO -->
+    <div class="section" id="principio">
+        <span class="section-number">16</span>
+        <h2>Princípio da Operação</h2>
+        <p class="section-desc">O norte que guia toda a operação de pré-vendas da Economiza 360.</p>
+
+        <div class="card" style="border-color:#ff7a00; text-align:center; padding:40px;">
+            <p style="font-size:20px; color:#fff; font-weight:700; margin-bottom:16px;">🎯 O SDR existe para gerar reuniões qualificadas.</p>
+            <p style="font-size:14px; color:#ccc; max-width:600px; margin:0 auto 20px;">Não é sobre volume pelo volume. É sobre colocar na mesa do Closer oportunidades reais — leads que compareçam, estejam dentro do ICP e tenham potencial genuíno de economia.</p>
+            <p style="font-size:14px; color:#ccc; max-width:600px; margin:0 auto 20px;">Quantidade com qualidade. Processo com disciplina. Resultado com consistência.</p>
+            <p style="font-size:16px; color:#ff7a00; font-weight:700;">Economiza 360 — Economia que transforma negócios.</p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div style="border-top:1px solid #222; padding-top:30px; margin-top:60px; text-align:center;">
+        <p style="color:#666; font-size:12px;">Playbook Comercial SDR — Economiza 360</p>
+        <p style="color:#444; font-size:11px;">Versão 3.1 • Junho/2026 • Documento Interno e Confidencial</p>
+        <p style="color:#333; font-size:11px; margin-top:8px;">Desenvolvido para uso exclusivo do time comercial da Economiza 360.</p>
+    </div>
+
+</div>
+<!-- FIM DO MAIN -->
+
+<!-- JAVASCRIPT -->
+<script>
+    // ACCORDION
+    function toggleAccordion(btn) {
+        const content = btn.nextElementSibling;
+        const isOpen = content.classList.contains('show');
+
+        // Fecha todos
+        document.querySelectorAll('.accordion-content').forEach(c => c.classList.remove('show'));
+        document.querySelectorAll('.accordion-btn').forEach(b => b.classList.remove('active'));
+
+        // Abre o clicado (se não estava aberto)
+        if (!isOpen) {
+            content.classList.add('show');
+            btn.classList.add('active');
+        }
+    }
+
+    // SIDEBAR MOBILE
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function closeSidebar() {
+        document.getElementById('sidebar').classList.remove('open');
+    }
+
+    // ACTIVE NAV LINK ON SCROLL
+    window.addEventListener('scroll', function() {
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.sidebar nav a');
+        let current = '';
+
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (pageYOffset >= sectionTop - 100) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // CLOSE SIDEBAR ON OUTSIDE CLICK (MOBILE)
+    document.addEventListener('click', function(e) {
+        const sidebar = document.getElementById('sidebar');
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        if (window.innerWidth <= 768 && !sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
+            sidebar.classList.remove('open');
+        }
+    });
+</script>
+
+</body>
+</html>
